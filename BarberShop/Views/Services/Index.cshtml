@@ -1,0 +1,143 @@
+﻿@{
+    ViewData["Title"] = "Services";
+}
+
+<!-- bradcam / hero -->
+<div class="bradcam_area breadcam_bg overlay">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="bradcam_text text-center">
+                    <h3>Services</h3>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- services -->
+<div class="service_area">
+    <div class="container">
+        <div class="row justify-content-center ">
+            <div class="col-lg-6 col-md-10">
+                <div class="section_title text-center mb-55">
+                    <h3>Our Services</h3>
+                    <p>Discover our professional grooming services designed to keep you looking sharp and confident</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="row justify-content-center">
+            <!-- Smooth Shave -->
+            <div class="col-lg-4 col-md-6">
+                <div class="single_service">
+                    <div class="service_thumb">
+                        <img src="~/img/service/1.png" alt="Smooth Shave">
+                    </div>
+                    <div class="service_content text-center">
+                        <div class="icon">
+                            <i class="flaticon-shave"></i>
+                        </div>
+                        <h3>Smooth Shave</h3>
+                        <p>Enjoy a precise shave that leaves your skin refreshed and smooth with professional care.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Beard Triming -->
+            <div class="col-lg-4 col-md-6">
+                <div class="single_service">
+                    <div class="service_thumb">
+                        <img src="~/img/service/2.png" alt="Beard Triming">
+                    </div>
+                    <div class="service_content text-center">
+                        <div class="icon">
+                            <i class="flaticon-barber"></i>
+                        </div>
+                        <h3>Beard Triming</h3>
+                        <p>Perfect beard grooming tailored to your face shape and personal style.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Haircut Styles -->
+            <div class="col-lg-4 col-md-6">
+                <div class="single_service">
+                    <div class="service_thumb">
+                        <img src="~/img/service/3.png" alt="Haircut Styles">
+                    </div>
+                    <div class="service_content text-center">
+                        <div class="icon">
+                            <i class="flaticon-null"></i>
+                        </div>
+                        <h3>Haircut Styles</h3>
+                        <p>Modern haircuts designed to match your personality and keep you looking sharp.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- CTA: Make an Appointment -->
+<div class="make_apppointment_area">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="section_title pl-68">
+                    <h3>Make an Appointment</h3>
+                </div>
+            </div>
+        </div>
+        <div class="row align-items-center">
+            <div class="col-lg-7">
+                <div class="appoint_ment_form pl-68">
+                    <p class="mb-3">
+                        I’m available for commissions and collaborations, and I’m excited to hear from you
+                        about new projects.
+                    </p>
+                    <div class="form_btn">
+                        <a asp-controller="Appointment" asp-action="Create" class="boxed-btn3">Book now</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4 offset-lg-1">
+                <div class="appointMent_info">
+                    <div class="single_appontment">
+                        <h4>Visit our studio at</h4>
+                        <p>22B Hamdan Baker Street, Airpot Park Road,<br /> Jordan - 2193</p>
+                    </div>
+                    <div class="single_appontment">
+                        <h4>Message us</h4>
+                        <p>moeyad2003@gmail.com <br />(+962) 795960252</p>
+                    </div>
+                    <div class="single_appontment">
+                        <h4>Working Hours</h4>
+                        <p class="d-flex justify-content-between"><span>Monday - Friday</span><span>: 09.00 - 23.00</span></p>
+                        <p class="d-flex justify-content-between"><span>Sunday</span><span>: 09.00 - 20.00</span></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <!-- Fallback init لو main.js ما فعّل الكاروسيل -->
+    <script>
+        (function () {
+            if (window.jQuery && $.fn.owlCarousel && $('.testmonial_active').length) {
+                $('.testmonial_active').owlCarousel({
+                    loop: true,
+                    margin: 30,
+                    items: 1,
+                    autoplay: true,
+                    autoplayTimeout: 4000,
+                    smartSpeed: 600,
+                    dots: true,
+                    nav: false
+                });
+            }
+        })();
+    </script>
+}

@@ -1,0 +1,317 @@
+﻿@model BarberShop.Web.ViewModels.AppointmentCreateVm
+@{
+    ViewData["Title"] = "Make an Appointment";
+}
+
+<!-- نخفي هيدر/layout الموقع لهذه الصفحة فقط -->
+<style>
+    header, .header-area, .main-header-area, .mobile_menu {
+        display: none !important;
+    }
+
+    /* ====== Mini Header (logo + back button) ====== */
+    .mini-header {
+        position: sticky;
+        top: 0;
+        z-index: 50;
+        background: #ffffff;
+        border-bottom: 1px solid #f1f1f1;
+        padding: 12px 18px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .mini-header__back {
+        position: absolute;
+        left: 18px;
+        top: 50%;
+        transform: translateY(-50%);
+        display: inline-flex;
+        align-items: center;
+        gap: .5rem;
+        padding: 10px 14px;
+        border-radius: 10px;
+        background: #fff3ec;
+        color: #e86d3d;
+        font-weight: 700;
+        text-decoration: none;
+        border: 1px solid #ffe0d2;
+        transition: background .2s, box-shadow .2s, transform .05s;
+    }
+
+        .mini-header__back:hover {
+            background: #ffe9df;
+            box-shadow: 0 4px 18px rgba(232,109,61,.15);
+        }
+
+        .mini-header__back:active {
+            transform: translateY(-50%) scale(.98);
+        }
+
+    .mini-header__logo img {
+        height: 80px;
+        width: 90px;
+        display: block;
+    }
+
+    /* ====== Page & Card ====== */
+    body {
+        background: #fff8f3;
+    }
+
+    .make_apppointment_area {
+        padding: 34px 0 80px;
+    }
+
+    .section_title h3 {
+        font-size: clamp(28px, 4vw, 46px);
+        margin: 12px 0 22px;
+        line-height: 1.1;
+        text-align: center;
+    }
+
+    .appointment-wrap {
+        max-width: 760px;
+        margin: 0 auto;
+    }
+
+    .popup_box {
+        background: #fff;
+        border-radius: 16px;
+        box-shadow: 0 22px 70px rgba(0,0,0,.08);
+    }
+
+    .popup_inner {
+        padding: 34px 28px;
+    }
+
+    .appoint_ment_form .single_field input,
+    .appoint_ment_form .single_field select,
+    .appoint_ment_form .single_field textarea {
+        height: 56px;
+        border-radius: 12px;
+        border: 1px solid #ececec;
+        background: #fff;
+        padding: 0 14px;
+        transition: border .15s, box-shadow .15s;
+    }
+
+    .appoint_ment_form .single_field textarea {
+        height: 120px;
+        padding-top: 10px;
+    }
+
+        .appoint_ment_form .single_field input:focus,
+        .appoint_ment_form .single_field select:focus,
+        .appoint_ment_form .single_field textarea:focus {
+            border-color: #e86d3d;
+            box-shadow: 0 0 0 4px rgba(232,109,61,.12);
+            outline: none;
+        }
+
+    .boxed-btn3 {
+        height: 58px;
+        border-radius: 12px;
+        font-weight: 700;
+        letter-spacing: .2px;
+    }
+
+        .boxed-btn3:focus {
+            box-shadow: 0 0 0 4px rgba(232,109,61,.2);
+        }
+
+    /* Validation */
+    .field-validation-error {
+        color: #d92b2b;
+        font-size: .92rem;
+        margin-top: 6px;
+        display: block;
+    }
+
+    .input-validation-error {
+        border-color: #d92b2b !important;
+        box-shadow: 0 0 0 4px rgba(217,43,43,.10) !important;
+    }
+
+    @@media (max-width: 991.98px) {
+        .popup_inner
+
+    {
+        padding: 22px 16px;
+    }
+
+    .mini-header__logo img {
+        height: 44px;
+    }
+
+    }
+</style>
+
+<!-- Mini Header -->
+<div class="mini-header">
+    <a class="mini-header__back" asp-controller="Home" asp-action="Index" aria-label="Back to Home">
+        <span style="font-size:16px;">&#8592;</span> Back to Home
+    </a>
+    <div class="mini-header__logo">
+        <img src="~/img/logo.png" alt="br.">
+    </div>
+</div>
+
+<div class="make_apppointment_area">
+    <div class="container appointment-wrap">
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="section_title">
+                    <h3>Make an Appointment</h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="row justify-content-center">
+            <div class="col-lg-12">
+                <div class="popup_box">
+                    <div class="popup_inner">
+
+                        @Html.ValidationSummary(false, "", new { @class = "text-danger mb-3" })
+
+                        <form asp-action="Create" method="post" id="appointmentForm" class="appoint_ment_form">
+                            @Html.AntiForgeryToken()
+
+                            <!-- hidden fields -->
+                            <input type="hidden" asp-for="StartAt" />
+                            <input type="hidden" name="ServiceIds" id="ServiceIdsHidden" />
+
+                            <div class="row g-3">
+                                <!-- Date -->
+                                <div class="col-md-6">
+                                    <div class="single_field">
+                                        <input id="uiDate" placeholder="Date" autocomplete="off" />
+                                        <span asp-validation-for="StartAt" class="text-danger"></span>
+                                    </div>
+                                </div>
+
+                                <!-- Time -->
+                                <div class="col-md-6">
+                                    <div class="single_field">
+                                        <input id="uiTime" placeholder="Time" autocomplete="off" />
+                                    </div>
+                                </div>
+
+                                <!-- Service -->
+                                <div class="col-md-6">
+                                    <div class="single_field">
+                                        <select id="ServiceSelect" class="form-select wide">
+                                            <option value="" data-display="Choose services">Choose services</option>
+                                            @foreach (var s in Model.ServiceOptions)
+                                            {
+                                                <option value="@s.Id">@s.Name (@s.DurationMinutes دقيقة)</option>
+                                            }
+                                        </select>
+                                        <span asp-validation-for="ServiceIds" class="text-danger"></span>
+                                    </div>
+                                </div>
+
+                                <!-- Barber -->
+                                <div class="col-md-6">
+                                    <div class="single_field">
+                                        <select asp-for="BarberId" asp-items="Model.BarberOptions" class="form-select wide">
+                                            <option value="">Choose Barbers</option>
+                                        </select>
+                                        <span asp-validation-for="BarberId" class="text-danger"></span>
+                                    </div>
+                                </div>
+
+                                <!-- Name -->
+                                <div class="col-md-6">
+                                    <div class="single_field">
+                                        <input asp-for="CustomerName" placeholder="Your name" />
+                                        <span asp-validation-for="CustomerName" class="text-danger"></span>
+                                    </div>
+                                </div>
+
+                                <!-- Phone -->
+                                <div class="col-md-6">
+                                    <div class="single_field">
+                                        <input asp-for="Phone" placeholder="Phone no" />
+                                        <span asp-validation-for="Phone" class="text-danger"></span>
+                                    </div>
+                                </div>
+
+                                <!-- Email -->
+                                <div class="col-12">
+                                    <div class="single_field">
+                                        <input asp-for="Email" placeholder="Your email" />
+                                        <span asp-validation-for="Email" class="text-danger"></span>
+                                    </div>
+                                </div>
+
+                                <!-- Submit -->
+                                <div class="col-12">
+                                    <div class="form_btn">
+                                        <button type="submit" class="boxed-btn3 w-100">Submit</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </form>
+
+                    </div><!-- /.popup_inner -->
+                </div><!-- /.popup_box -->
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script>
+        // NiceSelect + date/time pickers
+        if ($ && $.fn.niceSelect) { $('select.wide').niceSelect(); }
+        if ($ && $.fn.datepicker) { $('#uiDate').datepicker({ iconsLibrary: 'fontawesome' }); }
+        if ($ && $.fn.timepicker) { $('#uiTime').timepicker({ format: 'HH.MM' }); }
+
+        // Default values
+        (function () {
+            const d = new Date();
+            const pad = n => String(n).padStart(2, '0');
+            $('#uiDate').val(pad(d.getMonth()+1)+'/'+pad(d.getDate())+'/'+d.getFullYear());
+            $('#uiTime').val(pad(d.getHours()) + '.' + pad(d.getMinutes()));
+        })();
+
+        // Bind service -> hidden
+        $('#ServiceSelect').on('change', function () {
+            $('#ServiceIdsHidden').val(this.value || '');
+        });
+
+        // Merge date+time to StartAt
+        $('#appointmentForm').on('submit', function () {
+            const dateStr = $('#uiDate').val();
+            const timeStr = $('#uiTime').val();
+            if (dateStr && timeStr) {
+                const [mm, dd, yyyy] = dateStr.split('/');
+                const [HH, MM] = timeStr.split('.');
+                const iso = `${yyyy}-${String(mm).padStart(2, '0')}-${String(dd).padStart(2, '0')}T${String(HH).padStart(2, '0')}:${String(MM).padStart(2, '0')}`;
+                $('input[name="StartAt"]').val(iso);
+            }
+        });
+
+        // SweetAlert from TempData
+        const swalType  = '@(TempData["Swal_Type"] ?? "")';
+        const swalTitle = '@(TempData["Swal_Title"] ?? "")';
+        const swalText  = '@(TempData["Swal_Text"] ?? "")';
+        if (swalType) {
+            Swal.fire({ icon: swalType, title: swalTitle, text: swalText, confirmButtonText: 'OK', confirmButtonColor: '#e86d3d', backdrop: true });
+        }
+
+        @{
+                var overlapError = ViewData.ModelState.TryGetValue("StartAt", out var entry) &&
+                                                      entry?.Errors?.Count > 0 ? entry.Errors[0].ErrorMessage : null;
+        }
+        @if (!string.IsNullOrEmpty(overlapError))
+        {
+                <text>
+                Swal.fire({ icon: 'error', title: 'Time is taken', text: '@overlapError', confirmButtonText: 'Got it', confirmButtonColor: '#e86d3d' });
+                </text>
+        }
+    </script>
+}

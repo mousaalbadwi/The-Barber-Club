@@ -1,0 +1,37 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "E:\\Asp.net\\BarberShop\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{EDD5E948-C04E-4F12-B7AC-76F262EC7E2E}|BarberShop\\BarberShop.csproj|e:\\asp.net\\barbershop\\barbershop\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{EDD5E948-C04E-4F12-B7AC-76F262EC7E2E}|BarberShop\\BarberShop.csproj|solutionrelative:barbershop\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "_Layout.cshtml",
+              "DocumentMoniker": "E:\\Asp.net\\BarberShop\\BarberShop\\Views\\Shared\\_Layout.cshtml",
+              "RelativeDocumentMoniker": "BarberShop\\Views\\Shared\\_Layout.cshtml",
+              "ToolTip": "E:\\Asp.net\\BarberShop\\BarberShop\\Views\\Shared\\_Layout.cshtml",
+              "RelativeToolTip": "BarberShop\\Views\\Shared\\_Layout.cshtml",
+              "ViewState": "AgIAAIcAAAAAAAAAAAAAAKIAAAASAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-09-28T09:29:04.855Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
